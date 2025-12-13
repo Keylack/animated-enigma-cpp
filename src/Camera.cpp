@@ -68,20 +68,3 @@ std::vector<Rayon> Camera::generate_rayons(){
    return rayons;
 
 }
-
-
-
-
-int main(){
-   Camera a = Camera(Vec3(0,0,1), Vec3(0,0,0), 90, 1.f, 5, 5);
-   
-    std::vector<Rayon> rayons = a.generate_rayons();
-   
-    for(const auto& r: rayons){
-         std::cout << "Origin : ";
-         r.origin.print_array();
-         std::cout << "Direction : ";
-         r.direction.print_array();
-         std::cout << "\n";
-    }
-}
