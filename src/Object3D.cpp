@@ -2,8 +2,8 @@
 #include <cmath>
 
 
-Sphere::Sphere(const Vec3& _centre, float _radius, std::array<int,3> _color):
-centre(_centre), radius(_radius), color(_color){}
+Sphere::Sphere(const Vec3& _centre, float _radius, struct color _color):
+centre(_centre), radius(_radius),  color(_color){}
 
 
 bool Sphere::intersect(const Rayon& ray, float& t) const{
@@ -39,10 +39,6 @@ Vec3 Sphere::get_normal(const Vec3& point) const{
     return (point - centre).normalize();
 }
 
-
-int main(){
-
-    std::cout << "hello, world";
-
-    return 0;
+struct color Sphere::get_color() const{
+    return this->color;
 }

@@ -10,14 +10,15 @@ TARGET = raytracer
 all: $(TARGET)
 
 $(TARGET): $(OBJ)
-	$(CXX) $(OBJ) -o ($TARGET)
+	$(CXX) $(OBJ) -o $(TARGET)
 
 
 src/%.o: src/%.cpp
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
+-include $(DEP)
 
 clean: 
-	rm -f src/*.o $(TARGET)
+	rm -f $(OBJ) $(DEP) $(TARGET) 
 
 .PHONY: all clean

@@ -20,16 +20,16 @@ struct Camera{
     float aspect_ratio, d;
 
     Camera( const Vec3& _orientation,
-            const Vec3& _position,
+            const Vec3& _position = Vec3(0,0,0),
             int _FOV = 90,
             float _aspect_ratio = 16.f/9.f,
             size_t _image_width = 1024,
             size_t _image_height = 576);
 
-    std::array<float, 2> get_plan_dim();
-    Vec3 get_center_plan();
-    std::array<Vec3, 2> plan_axis();
-    std::vector<Rayon> generate_rayons();   
+    std::array<float, 2> get_plan_dim() const;
+    Vec3 get_center_plan() const;
+    std::array<Vec3, 2> plan_axis() const;
+    std::vector<Rayon> generate_rayons() const;   
 };
 
 

@@ -41,7 +41,7 @@ Vec3 Vec3::normalize() const{
 }
 
 float Vec3::dot(const Vec3& a) const{
-    float val;
+    float val = 0.f;
     
     for(int i = 0; i < 3; i++){
         val += coords[i] * a.coords[i];
@@ -80,15 +80,3 @@ Vec3 operator-(const Vec3& a, const Vec3& b){
 Vec3 operator*(const float k, const Vec3& a){
     return Vec3(k * a.x(), k * a.y(),k * a.z());
 }
-
-// int main(){
-
-//     Vec3 a = Vec3(1,2,3);
-
-//     Vec3 b = Vec3(2,3,4);
-    
-//     (a.cross(b)).print_array();
-//     std::cout << a.dot(b) << "\n";
-    
-//     return 0;
-// }

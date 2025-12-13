@@ -16,7 +16,7 @@ Camera::Camera( const Vec3& _orientation,
     d(1.f)
     {}
 
-std::array<float, 2> Camera::get_plan_dim(){
+std::array<float, 2> Camera::get_plan_dim() const{
     std::array<float,2> dim;
     //Hauteur
     dim[0] = 2 * tan(FOV / 2 * M_PI / 180);
@@ -25,11 +25,11 @@ std::array<float, 2> Camera::get_plan_dim(){
     return dim;
 }
 
-Vec3 Camera::get_center_plan(){
+Vec3 Camera::get_center_plan() const{
     return position + (d * orientation);
 }
 
-std::array<Vec3, 2> Camera::plan_axis(){
+std::array<Vec3, 2> Camera::plan_axis() const{
     //Axes du plan de projection
     std::array<Vec3, 2> axis;
 
@@ -45,7 +45,7 @@ std::array<Vec3, 2> Camera::plan_axis(){
     return axis;
 }
 
-std::vector<Rayon> Camera::generate_rayons(){
+std::vector<Rayon> Camera::generate_rayons() const{
     std::array<float, 2> dim = get_plan_dim();
     
     std::array<Vec3, 2> axis = plan_axis();
@@ -55,14 +55,14 @@ std::vector<Rayon> Camera::generate_rayons(){
     float x1, x2;
     Vec3 pt_origin;
 
-   for(int i = 0; i < image_width; i++){
-        for(int j = 0; j < image_height; j++){
+   for(int j = 0; j < image_height; j++){
+        for(int i = 0; i < image_width; i++){
             x1 = ((i + 1.f/2) / image_width - 0.5) * dim[1];
             x2 = ((j + 1.f/2) / image_height - 0.5) * dim[0];
             
             pt_origin = get_center_plan() + x1 * axis[0] + x2 * axis[1];
 
-            rayons[i * image_height + j] = Rayon(pt_origin, (pt_origin - position).normalize());
+            rayons[j * image_width + i] = Rayon(pt_origin, (pt_origin - position).normalize());
         }
    }
    return rayons;
