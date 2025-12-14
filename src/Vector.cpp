@@ -74,6 +74,9 @@ Vec3 Vec3::cross(const Vec3& a) const{
 Vec3 operator+(const Vec3& a, const Vec3& b){
     return Vec3(a.x() + b.x(), a.y() + b.y(), a.z() + b.z());
 }
+Vec3 operator+(const Vec3& a, const float& k){
+    return Vec3(a.x() + k, a.y() + k, a.z() + k);
+}
 Vec3 operator-(const Vec3& a, const Vec3& b){
     return Vec3(a.x() - b.x(), a.y() - b.y(), a.z() - b.z());
 }

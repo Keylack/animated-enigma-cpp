@@ -1,9 +1,10 @@
 #include "Object3D.hpp"
 #include <cmath>
 
+//Sphere
 
-Sphere::Sphere(const Vec3& _centre, float _radius, struct color _color):
-centre(_centre), radius(_radius),  color(_color){}
+Sphere::Sphere(const Vec3& _centre, float _radius, Material _material):
+centre(_centre), radius(_radius),  material(_material){}
 
 
 bool Sphere::intersect(const Rayon& ray, float& t) const{
@@ -39,6 +40,40 @@ Vec3 Sphere::get_normal(const Vec3& point) const{
     return (point - centre).normalize();
 }
 
-struct color Sphere::get_color() const{
-    return this->color;
+Color Sphere::get_color() const{
+    return material.color;
+}
+
+const Material& Sphere::get_material() const{
+    return material;
+}
+
+//Plane
+
+Plane::Plane(const Vec3& _pt0, const Vec3& _normal, const Material& _material):
+            pt0(_pt0), normal(_normal), material(_material) {}
+
+
+bool Plane::intersect(const Rayon& ray, float& t) const{
+    t = std::max(0.f, (normal.dot(pt0 - ray.origin)) / normal.dot(ray.direction));
+
+    if(t > 0){
+        return true;
+    }
+    else{
+        return false;
+    }
+}
+
+
+Vec3 Plane::get_normal(const Vec3& point) const{
+    return normal;
+}
+
+Color Plane::get_color() const{
+    return material.color;
+}
+
+const Material& Plane::get_material() const{
+    return material;
 }

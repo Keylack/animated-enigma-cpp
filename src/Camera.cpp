@@ -1,5 +1,6 @@
 #include "Camera.hpp"
 
+const int n_rayons = 4;
 
 Camera::Camera( const Vec3& _orientation, 
                 const Vec3& _position,
