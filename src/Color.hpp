@@ -2,7 +2,7 @@
 #define COLOR_HPP
 
 #include <array>
-
+#include <iostream>
 
 struct Color{
     std::array<float, 3> rgb; 
@@ -27,6 +27,9 @@ struct Color{
     
     unsigned long create_rgb() const{
         return  ((int(this->r()) & 0xff) << 16) + ((int(this->g()) & 0xff) << 8) + (int(this->b()) & 0xff);
+    }
+    void print_color() const{
+        std::cout << r() << " " << g() << " " << b() << "\n";
     }
 
     Color operator*(const float& k) const{

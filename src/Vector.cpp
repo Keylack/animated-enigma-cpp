@@ -1,10 +1,15 @@
 #include "Vector.hpp"
+#include <stdexcept>
 
 
 Vec3::Vec3(float x, float y, float z){
     coords[0] = x;
     coords[1] = y;
     coords[2] = z;
+}
+
+Vec3::Vec3(const std::string& s){
+    coords = parse_vec(s);
 }
 
 void Vec3::print_array() const{
@@ -82,4 +87,36 @@ Vec3 operator-(const Vec3& a, const Vec3& b){
 }
 Vec3 operator*(const float k, const Vec3& a){
     return Vec3(k * a.x(), k * a.y(),k * a.z());
+}
+
+std::array<float, 3> parse_vec(const std::string& s){
+
+    std::array<float, 3> coord_vals;
+    int n;
+    std::string cur;
+
+    n = 0;
+
+    if(s.size() >= 2 && s[0] == '(' && s[s.length() - 1] == ')'){
+        cur = "";
+        for(std::size_t i = 1; i < s.length(); i++){
+            if(s[i] == ',' || i == s.length() - 1){
+                if (n == 3){
+                    throw std::runtime_error("Format vecteur invalide " + s + " Trop de valeurs");
+                }
+                coord_vals[n] = std::stof(cur);
+                cur = "";
+                n += 1;
+                continue;
+            }
+            cur += s[i];
+        }
+    }
+    else{
+        throw std::runtime_error("Format vecteur invalide " + s);
+    }
+    if (n < 3){
+        throw std::runtime_error("Format vecteur invalide " + s + " Trop peu de valeurs");
+    }
+    return coord_vals; 
 }

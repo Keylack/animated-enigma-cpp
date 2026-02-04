@@ -49,7 +49,7 @@ Color trace(const Scene& scene, const Rayon& ray, int depth){
 
         V = (-1 * ray.direction).normalize();
 
-
+//        std::cout << hit_d << std::endl;
         mat = &hit_obj->get_material();
 
         diffuse = 0.f;
@@ -66,7 +66,6 @@ Color trace(const Scene& scene, const Rayon& ray, int depth){
             if(!scene.find_closest(shadow_ray, dummy, hit_light) || hit_light > (light.position - pt).norm()){
                 //Calcul diffuse
                 diffuse += light.intensite_atten(pt) * std::max(0.f, vecN.dot( shadow_ray.direction));
-
                 //Speculaire Blinn-Phong
                 L = shadow_ray.direction;
                 H = (L + V).normalize();
@@ -82,7 +81,7 @@ Color trace(const Scene& scene, const Rayon& ray, int depth){
 
         //Calcul des rayons réfléchis
         epsilon = 1e-3;
-
+        //perfectly reflected ray
         Rayon reflected_ray = Rayon(pt + epsilon * vecN, ray.direction - 2 * (ray.direction.dot(vecN)) * vecN);
         Color reflection_color = trace(scene, reflected_ray, depth + 1);
 

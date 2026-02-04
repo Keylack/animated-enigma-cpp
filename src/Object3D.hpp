@@ -44,4 +44,20 @@ struct Plane : public Object3D{
 
 };
 
+
+struct Cylinder : public Object3D{
+    Vec3 centre, axis;
+    float H, radius;
+    const Material material;
+
+    Cylinder(const Vec3& _centre, const Vec3& _axis, const float& _H, const float& _radius, const Material& _material);
+
+    bool intersect(const Rayon& ray, float& t) const override;
+    Vec3 get_normal(const Vec3& point) const override;
+    Color get_color() const override;
+    const Material& get_material() const override;
+
+};
+
+
 #endif
