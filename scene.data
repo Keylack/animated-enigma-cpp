@@ -1,0 +1,7 @@
+#Camera
+#Objects
+Sphere (-5,3,10) 2.0 PLASTIC_RED
+Sphere (5,3,10) 2.0 METAL_BLUE
+Plane (0,-3,0) (0,1,0) GROUND_GRAY
+#Lights
+Light (0,0,8)

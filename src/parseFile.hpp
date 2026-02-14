@@ -19,4 +19,7 @@ std::istream& operator>>(std::istream& is, Material& mat);
 
 Scene parse_data(const std::string& filename);
 
+Camera parse_cam(const std::string& filename);
+
+
 #endif 
